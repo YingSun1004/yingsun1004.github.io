@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Layla Sun created, dogfooded, and shipped StackShift, an open-source agent skill for transfer-first technical learning.">
+  <title>StackShift case study — Layla Sun</title><link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">LS</span><span>Layla Sun</span></a><div class="nav-links"><a href="../index.html#work">All work</a><a href="evaluation-harness.html">Next: harness</a><a class="nav-cta" href="https://github.com/YingSun1004/stackshift" target="_blank" rel="noopener">GitHub ↗</a></div></nav></header>
+  <main id="main">
+    <section class="case-hero container">
+      <div class="case-hero-grid">
+        <div><p class="eyebrow"><span>01 · AI learning system</span></p><h1 class="case-title">StackShift</h1><p class="case-deck">A transfer-first agent skill that maps existing engineering experience to a new technology and validates readiness through evidence.</p><div class="actions"><a class="button primary" href="https://github.com/YingSun1004/stackshift" target="_blank" rel="noopener">View the repository ↗</a><a class="button" href="evaluation-harness.html">How I evaluated it →</a></div></div>
+        <aside class="case-meta" aria-label="Project facts"><div><b>My role</b><span>Creator · product direction · behavior design · evaluation owner</span></div><div><b>Release</b><span>v0.2.1 · MIT · open source</span></div><div><b>Runtimes</b><span>Codex and Claude Code</span></div><div><b>Delivery model</b><span>Open source · two runtimes</span></div></aside>
+      </div>
+    </section>
+    <section class="case-proof"><div class="case-proof-grid container"><div class="case-stat"><strong>269</strong><span>lines in the core behavior contract</span></div><div class="case-stat"><strong>7</strong><span>reference modules loaded on demand</span></div><div class="case-stat"><strong>2</strong><span>real technology-transition dogfoods</span></div><div class="case-stat"><strong>8</strong><span>smoke scenarios used in product dogfood</span></div></div></section>
+
+    <section class="section container"><div class="case-layout">
+      <aside class="case-aside" aria-label="On this page"><ul><li><a href="#problem">The problem</a></li><li><a href="#design">Behavior design</a></li><li><a href="#dogfood">Dogfood findings</a></li><li><a href="#evidence">Evidence</a></li></ul></aside>
+      <div class="case-content">
+        <section id="problem"><h2>The real problem is transfer.</h2><p class="lead">Experienced engineers need a fast path through familiar concepts and early warnings where old instincts become dangerous.</p><p>StackShift starts from work, interview, or project readiness, then classifies each concept as direct transfer, partial transfer, new, or a negative-transfer risk.</p><div class="callout yellow"><b>Product thesis</b><p>Readiness comes from demonstrated artifacts and behavior. Evidence-producing practice closes each journey.</p></div></section>
+
+        <section id="design"><h2>A precise behavior system.</h2><p>The 269-line product contract delegates assessment, practice, verification, artifact packaging, agent operation, and retrospectives to seven focused reference modules.</p><h3>One engine, four learning loops</h3><ol class="decision-flow"><li><b>Interview.</b> Teach, practice, diagnose, and run a retrieval check.</li><li><b>Project.</b> Start from the earliest runnable slice; learner work becomes evidence.</li><li><b>Task / Repo.</b> Begin with the real ticket, snippet, or repository.</li><li><b>Structured.</b> Use an ordered ramp-up for a general learning goal.</li></ol><p>The learner’s outcome selects the loop. One byte-identical package serves Codex and Claude Code, with parity enforced by test.</p></section>
+
+        <section id="dogfood"><h2>The learner changed the product.</h2><p class="lead">Real use exposed failures beyond document review.</p><p>The Selenium-to-Playwright dogfood produced four shipped changes in v0.2.1. The sharpest: asked to leave a placeholder, the skill wrote the learner&rsquo;s test architecture instead.</p><p>A Java/Selenium/TestNG-to-Python/pytest transition confirmed the method across a new language and framework, while shifting more practice toward language and fixture-model differences.</p><div class="callout coral"><b>Judgment demonstrated</b><p>I put the behavior contract in front of real work, found where it violated its purpose, and changed the release.</p></div></section>
+
+        <section id="evidence"><h2>The public repository carries the proof.</h2><p>Current evidence, reproducibility scope, and development history are explicitly separated.</p><div class="artifact-grid"><a class="artifact" href="https://github.com/YingSun1004/stackshift" target="_blank" rel="noopener"><b>README and install path ↗</b><span>Product shape, runtimes, checks, and scope.</span></a><a class="artifact" href="https://github.com/YingSun1004/stackshift/blob/main/docs/V0.2-DESIGN.md" target="_blank" rel="noopener"><b>v0.2 design ↗</b><span>Behavior architecture, modes, references, and rationale.</span></a><a class="artifact" href="https://github.com/YingSun1004/stackshift/blob/main/docs/M3-DOGFOOD-CLOSEOUT.md" target="_blank" rel="noopener"><b>First dogfood closeout ↗</b><span>Real-use findings and shipped changes.</span></a><a class="artifact" href="https://github.com/YingSun1004/stackshift/blob/main/docs/M4-GENERALITY-CLOSEOUT.md" target="_blank" rel="noopener"><b>Generality closeout ↗</b><span>The second transition and its result.</span></a></div></section>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h2>Next: the system that measured it.</h2><p>The evaluation harness behind the release.</p></div><a class="button" href="evaluation-harness.html">Evaluation harness →</a></div><div class="footer-small"><a href="../index.html">← Back to all work</a></div></div></footer>
+</body></html>

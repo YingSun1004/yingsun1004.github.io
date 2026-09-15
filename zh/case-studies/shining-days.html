@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Layla Sun 如何把 Shining Days 从产品构想、视觉方向和技术方案，一路推进到质量审计与 App Store 上架。">
+  <title>Shining Days 项目案例 — Layla Sun</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="../index.html" aria-label="Layla Sun，首页"><span class="brand-mark" aria-hidden="true">LS</span><span>Layla Sun</span></a>
+      <div class="nav-links">
+        <a href="immetv.html">← immeTV</a>
+        <a href="../index.html#work">全部项目</a>
+        <a href="../../case-studies/shining-days.html" hreflang="en">EN</a>
+        <a class="nav-cta" href="https://apps.apple.com/ca/app/shining-days/id6791806029" target="_blank" rel="noopener">App Store ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="case-hero container"><div class="case-hero-grid">
+      <div>
+        <p class="eyebrow"><span>04 · 消费级 iOS 产品</span></p>
+        <h1 class="case-title">Shining Days</h1>
+        <p class="case-deck">一款每天记录一张照片的生活记录 App。它不鼓励用户不断发布内容，而是让普通日常在时间轴上慢慢累积，成为以后愿意重新打开的记忆。</p>
+        <div class="actions"><a class="button primary" href="https://apps.apple.com/ca/app/shining-days/id6791806029" target="_blank" rel="noopener">在 App Store 查看 ↗</a></div>
+      </div>
+      <aside class="case-meta" aria-label="项目概况">
+        <div><b>我的职责</b><span>产品设计 · 视觉方向 · 技术方案 · 质量 · 发布</span></div>
+        <div><b>技术平台</b><span>iOS · SwiftUI · SwiftData · MVVM</span></div>
+        <div><b>交付方式</b><span>我负责完整产品闭环，AI agents 完成大部分代码实现</span></div>
+        <div><b>当前状态</b><span>已上架 App Store</span></div>
+      </aside>
+    </div></section>
+
+    <section class="case-proof mint"><div class="case-proof-grid container">
+      <div class="case-stat"><strong>72</strong><span>个 Swift 源文件</span></div>
+      <div class="case-stat"><strong>~9.3k</strong><span>行 Swift 代码</span></div>
+      <div class="case-stat"><strong>123</strong><span>次代码提交</span></div>
+      <div class="case-stat"><strong>首次</strong><span>提交即通过 Apple 审核</span></div>
+    </div></section>
+
+    <section class="section container"><div class="case-layout">
+      <aside class="case-aside" aria-label="本页内容"><ul><li><a href="#thesis">产品想法</a></li><li><a href="#design">视觉系统</a></li><li><a href="#architecture">技术方案</a></li><li><a href="#release">发布质量</a></li><li><a href="#evidence">项目文档</a></li></ul></aside>
+      <div class="case-content">
+        <section id="thesis">
+          <h2>记录的价值，在以后重新看见。</h2>
+          <p class="lead">每天一张照片和一小段文字，会逐渐形成只属于用户自己的生活时间线。</p>
+          <p>产品的重点不是社交、点赞或持续生产内容，而是让普通记忆更容易被保存，也更值得以后重新打开。所有核心体验都围绕轻松记录与日后回看设计。</p>
+          <div class="callout yellow"><b>核心产品决定</b><p>减少记录负担，把每一次交互都服务于“留下今天”和“重新看见过去”。</p></div>
+        </section>
+
+        <section id="design">
+          <h2>视觉语言要传达温暖，而不是制造操作压力。</h2>
+          <p>最初的 UI 探索稿逐渐发展成可维护的设计系统和正式界面：柔和的水彩纹理、星星角色、克制的动效，以及带有绘本感的视觉气质。</p>
+          <div class="shots" aria-label="Shining Days App Store 截图">
+            <img src="../../assets/shining-days-shot1.png" alt="七月月历，每一天显示一张生活照片" width="600" height="1298" loading="lazy">
+            <img src="../../assets/shining-days-shot2.png" alt="单日记录页面，包含照片、简短文字和地点" width="600" height="1298" loading="lazy">
+            <img src="../../assets/shining-days-shot3.png" alt="以拍立得版式展示的单日记录" width="600" height="1298" loading="lazy">
+          </div>
+        </section>
+
+        <section id="architecture">
+          <h2>我把产品构想变成了可以继续维护的系统。</h2>
+          <p>View → ViewModel → Service → Repository → SwiftData 的分层方式，把界面、产品行为、数据保存和媒体处理分开。这样不仅方便当前开发，也让后续修改有明确边界。</p>
+          <p>AI coding agents 完成了大部分 Swift 实现；我负责产品要求、视觉方向、架构约束、任务拆分、代码与行为审查，以及最终验收。整个仓库包含 72 个 Swift 源文件、约 9,300 行代码和 123 次提交，并配有工程与维护指南。</p>
+        </section>
+
+        <section id="release">
+          <h2>“写完代码”不等于“可以发布”。</h2>
+          <p>发布前，我按照严重程度整理问题，优先修复 critical 与 high-priority 项，重新测试受影响的流程，并准备后续维护交接。项目还包含 92 个自动化测试函数，帮助检查关键行为与回归风险。</p>
+          <p>应用第一次提交即通过 Apple 审核，以 4+ 年龄分级上架 Lifestyle 类别。</p>
+          <div class="callout coral"><b>发布门槛</b><p>产品一致性、数据行为、异常与降级路径、商店要求，以及后续维护是否准备完成。</p></div>
+        </section>
+
+        <section id="evidence">
+          <h2>项目文档记录了完整产品闭环。</h2>
+          <div class="artifact-grid">
+            <div class="artifact"><b>产品需求</b><span>产品目标、目标体验、设计原则、功能边界和重要决策。</span></div>
+            <div class="artifact"><b>设计系统</b><span>视觉理念、颜色、组件、交互状态和无障碍要求。</span></div>
+            <div class="artifact"><b>工程指南</b><span>架构边界、数据流、仓库规则和实现限制。</span></div>
+            <div class="artifact"><b>发布审计</b><span>按严重程度整理的问题、修复情况和回归覆盖。</span></div>
+            <div class="artifact"><b>维护交接</b><span>系统地图、日常维护方式、已知风险和安全修改边界。</span></div>
+            <div class="artifact"><b>开发复盘</b><span>从本次产品过程总结并带入下一次发布的经验。</span></div>
+          </div>
+        </section>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h2>一个规模不大的产品，也值得被完整负责。</h2><p>从最初的产品想法，到最终的发布决定。</p></div><a class="button" href="mailto:rayelegy1004@outlook.com">联系我 ↗</a></div><div class="footer-small"><a href="../index.html">← 返回全部项目</a></div></div></footer>
+</body>
+</html>

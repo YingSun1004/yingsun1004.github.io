@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Layla Sun 如何定义、实测并发布 StackShift：一套帮助有经验技术人员快速进入陌生技术领域的开源 Agent 技能。">
+  <title>StackShift 项目案例 — Layla Sun</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="../index.html" aria-label="Layla Sun，首页"><span class="brand-mark" aria-hidden="true">LS</span><span>Layla Sun</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">全部项目</a>
+        <a href="evaluation-harness.html">下一个：评估系统</a>
+        <a href="../../case-studies/stackshift.html" hreflang="en">EN</a>
+        <a class="nav-cta" href="https://github.com/YingSun1004/stackshift" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="case-hero container">
+      <div class="case-hero-grid">
+        <div>
+          <p class="eyebrow"><span>01 · AI 学习系统</span></p>
+          <h1 class="case-title">StackShift</h1>
+          <p class="case-deck">一套先识别已有经验、再补真正差距的 Agent 技能。它把用户的旧经验映射到新技术，并要求用可检查的产物证明是否已经具备实际工作能力。</p>
+          <div class="actions"><a class="button primary" href="https://github.com/YingSun1004/stackshift" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a><a class="button" href="evaluation-harness.html">我如何评估它 →</a></div>
+        </div>
+        <aside class="case-meta" aria-label="项目概况">
+          <div><b>我的职责</b><span>项目发起 · 产品定义 · 行为设计 · 评估决策</span></div>
+          <div><b>发布版本</b><span>v0.2.1 · MIT · 开源</span></div>
+          <div><b>支持环境</b><span>Codex 与 Claude Code</span></div>
+          <div><b>交付方式</b><span>同一套产品行为 · 两个运行环境</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="case-proof"><div class="case-proof-grid container">
+      <div class="case-stat"><strong>269</strong><span>行核心行为契约</span></div>
+      <div class="case-stat"><strong>7</strong><span>个按需加载的参考模块</span></div>
+      <div class="case-stat"><strong>2</strong><span>次真实技术迁移实测</span></div>
+      <div class="case-stat"><strong>8</strong><span>个产品实测场景</span></div>
+    </div></section>
+
+    <section class="section container"><div class="case-layout">
+      <aside class="case-aside" aria-label="本页内容"><ul><li><a href="#problem">要解决的问题</a></li><li><a href="#design">行为设计</a></li><li><a href="#dogfood">真实使用发现</a></li><li><a href="#evidence">公开证据</a></li></ul></aside>
+      <div class="case-content">
+        <section id="problem">
+          <h2>真正的问题不是从零学习，而是正确迁移已有能力。</h2>
+          <p class="lead">有经验的人进入新技术领域时，需要快速跳过已经掌握的部分，同时尽早发现旧经验可能带来的错误判断。</p>
+          <p>StackShift 先确认用户要为工作、面试还是具体项目做好准备，再把知识分成四类：可以直接迁移、只能部分迁移、需要重新学习，以及容易产生误导的负迁移风险。</p>
+          <div class="callout yellow"><b>产品核心</b><p>“听懂了”不代表“会用了”。每一次学习都必须以可以检查的代码、测试、分析或其他工作产物结束。</p></div>
+        </section>
+
+        <section id="design">
+          <h2>把学习方法写成明确的产品行为。</h2>
+          <p>269 行核心行为契约负责决定流程，七个参考模块分别处理能力判断、练习、验证、产物整理、Agent 操作方式和复盘。需要时才加载对应模块，避免把所有规则一次性塞进上下文。</p>
+          <h3>同一个核心，四种实践路径</h3>
+          <ol class="decision-flow">
+            <li><b>面试准备。</b>讲解概念、安排练习、诊断错误，再检查能否脱离提示说清楚。</li>
+            <li><b>项目准备。</b>从最早可以运行的一小部分开始，让用户亲手完成的内容成为证据。</li>
+            <li><b>任务 / 代码仓库。</b>直接从真实 ticket、代码片段或仓库进入问题。</li>
+            <li><b>结构化学习。</b>当目标比较宽泛时，按照有顺序的路径逐步推进。</li>
+          </ol>
+          <p>用户想达到的结果决定使用哪条路径。Codex 与 Claude Code 使用内容完全一致的两个安装包，并由自动化测试持续检查一致性。</p>
+        </section>
+
+        <section id="dogfood">
+          <h2>真实使用改变了已经发布的产品。</h2>
+          <p class="lead">只看文档发现不了所有问题，必须把行为契约放进真正的学习任务中。</p>
+          <p>在 Selenium 转 Playwright 的第一次实测中，我发现了四个需要修改的问题，并将它们修正到 v0.2.1。最典型的一次是：用户只被要求留下一个测试占位，Agent 却直接替用户设计了完整测试架构，违背了“用户必须亲手产生证据”的产品原则。</p>
+          <p>第二次实测让一名熟悉 Java、Selenium 和 TestNG 的使用者转向 Python 与 pytest。结果证明核心方法可以跨语言和框架工作，同时也让我增加了对语言差异和 fixture 思维方式的练习。</p>
+          <div class="callout coral"><b>这里体现的判断</b><p>我不是只检查文档是否完整，而是让产品面对真实任务，找到它违背自身目标的地方，再改变发布版本。</p></div>
+        </section>
+
+        <section id="evidence">
+          <h2>公开仓库保留了可以检查的证据。</h2>
+          <p>当前可复现的证据、开发过程记录和无法支持的结论被明确分开，避免把“做过实验”写成“已经证明有效”。</p>
+          <div class="artifact-grid">
+            <a class="artifact" href="https://github.com/YingSun1004/stackshift" target="_blank" rel="noopener"><b>README 与安装方式 ↗</b><span>产品结构、支持环境、检查方式与适用范围。</span></a>
+            <a class="artifact" href="https://github.com/YingSun1004/stackshift/blob/main/docs/V0.2-DESIGN.md" target="_blank" rel="noopener"><b>v0.2 设计文档 ↗</b><span>行为架构、使用模式、参考模块和设计理由。</span></a>
+            <a class="artifact" href="https://github.com/YingSun1004/stackshift/blob/main/docs/M3-DOGFOOD-CLOSEOUT.md" target="_blank" rel="noopener"><b>第一次实测总结 ↗</b><span>真实使用中发现的问题和已经发布的修改。</span></a>
+            <a class="artifact" href="https://github.com/YingSun1004/stackshift/blob/main/docs/M4-GENERALITY-CLOSEOUT.md" target="_blank" rel="noopener"><b>跨技术验证总结 ↗</b><span>第二次技术迁移及其结果。</span></a>
+          </div>
+        </section>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h2>下一步：证明这套产品行为是否真的发生。</h2><p>继续查看 StackShift 背后的评估系统。</p></div><a class="button" href="evaluation-harness.html">查看评估系统 →</a></div><div class="footer-small"><a href="../index.html">← 返回全部项目</a></div></div></footer>
+</body>
+</html>

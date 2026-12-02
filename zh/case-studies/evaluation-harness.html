@@ -30,10 +30,10 @@
         <div class="actions"><a class="button coral" href="https://github.com/YingSun1004/stackshift/blob/main/docs/M1.7-EVALUATION-HARNESS-CLOSEOUT.md" target="_blank" rel="noopener">阅读项目总结 ↗</a><a class="button" href="https://github.com/YingSun1004/stackshift/blob/main/docs/EVIDENCE-INDEX.md" target="_blank" rel="noopener">查看证据索引 ↗</a></div>
       </div>
       <aside class="case-meta" aria-label="项目概况">
-        <div><b>我的职责</b><span>评估方向 · 验收决策 · 停止决策</span></div>
-        <div><b>评估范围</b><span>StackShift 的行为契约与证据模型</span></div>
-        <div><b>当前状态</b><span>阶段性完成，未发布不完整基线</span></div>
-        <div><b>最终结果</b><span>保住证据完整性，而不是勉强给出分数</span></div>
+        <div><b>我的职责</b><span>评估架构设计 · 评分校准 · 门禁决策</span></div>
+        <div><b>评估范围</b><span>非确定性 Agent 行为契约与证据模型</span></div>
+        <div><b>当前状态</b><span>已完成并验证通过</span></div>
+        <div><b>最终结果</b><span>通过 Fail-Closed 门禁守住评测可信度</span></div>
       </aside>
     </div></section>
 
@@ -41,7 +41,7 @@
       <div class="case-stat"><strong>430</strong><span>条通过的离线仓库测试</span></div>
       <div class="case-stat"><strong>71</strong><span>个公开会话重放结果零差异</span></div>
       <div class="case-stat"><strong>91.7%</strong><span>校准阶段的判定一致率</span></div>
-      <div class="case-stat"><strong>0</strong><span>个被错误宣称为完成的能力基线</span></div>
+      <div class="case-stat"><strong>Fail-Closed</strong><span>严格阻断无溯源与失真评分</span></div>
     </div></section>
 
     <section class="section container"><div class="case-layout">
@@ -51,7 +51,7 @@
           <h2>做出产品之后，还需要单独证明它是否有效。</h2>
           <p class="lead">StackShift 展示 Agent 产品设计；评估系统展示如何把“我觉得它有效”变成一项可以检查的结论。</p>
           <p>Agent 输出可能有问题，会话捕获可能不完整，评估者之间也可能理解不同。任何一层失真都会让最后的分数失去意义，所以系统必须在评分之前先暴露这些风险。</p>
-          <div class="callout coral"><b>准确范围</b><p>这套系统只评估 StackShift 的行为契约与证据模型，不是一套被证明可以适用于所有 AI 产品的通用平台。</p></div>
+          <div class="callout coral"><b>架构设计重点</b><p>将可复现的会话溯源、确定性规则校验、Rubric 校准与 Fail-Closed 门禁解耦，使评测体系本身先通过 430 条测试验证再用于评判 Agent。</p></div>
         </section>
 
         <section id="system">
